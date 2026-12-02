@@ -3,11 +3,13 @@ import { compareToDraw } from '../domain/prizeRank';
 import { type Draw, type Grid, STRATEGY_LABELS } from '../domain/rules';
 import { db } from '../db/db';
 import { Card, GridBalls } from './components';
+import { EntryMode } from './EntryMode';
 import { frDate, frWeekday } from './settings';
 
 export function MyGridsPage({ grids, draws }: { grids: Grid[]; draws: Draw[] }) {
   const latest = draws[draws.length - 1]?.date ?? '';
   const [drawDate, setDrawDate] = useState<string>('');
+  const [entry, setEntry] = useState(false);
   const date = drawDate || latest;
   const draw = draws.find((d) => d.date === date);
 
@@ -49,6 +51,10 @@ export function MyGridsPage({ grids, draws }: { grids: Grid[]; draws: Draw[] }) 
         )}
       </Card>
 
+      <button className="primary big" onClick={() => setEntry(true)}>
+        Mode saisie : recopier sur la FDJ
+      </button>
+
       <ul className="grid-list">
         {grids.map((g) => {
           const m = draw ? compareToDraw(g, draw) : null;
@@ -80,6 +86,7 @@ export function MyGridsPage({ grids, draws }: { grids: Grid[]; draws: Draw[] }) 
           );
         })}
       </ul>
+      {entry && <EntryMode grids={grids} onClose={() => setEntry(false)} />}
     </div>
   );
 }

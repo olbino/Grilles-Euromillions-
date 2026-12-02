@@ -250,3 +250,33 @@ select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(
 @media (min-width: 520px) {
   .strategies { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+/* Mode saisie */
+.entry {
+  position: fixed; inset: 0; z-index: 40; background: var(--bg);
+  display: flex; flex-direction: column; max-width: 640px; margin: 0 auto;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.entry-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; }
+.entry-count { font-size: 1.05rem; }
+.entry-done { font-size: 0.85rem; color: var(--muted); min-width: 70px; text-align: right; }
+.entry-dots { display: flex; justify-content: center; gap: 6px; padding: 2px 16px 8px; flex-wrap: wrap; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; padding: 0; }
+.dot.ok { background: var(--ok); border-color: var(--ok); }
+.dot.cur { outline: 2px solid var(--accent); outline-offset: 2px; }
+.entry-body { flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 16px 16px; }
+.entry-balls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.entry-balls .ball { width: 58px; height: 58px; font-size: 1.6rem; }
+.entry-balls .star { width: 64px; height: 64px; }
+.entry-balls .star b { font-size: 1.2rem; }
+.slip { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.slip-nums { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.slip-stars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.slip span { text-align: center; font-size: 0.72rem; padding: 4px 0; border-radius: 5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.slip-nums span.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.slip-stars span.on { background: var(--gold); color: var(--gold-text); font-weight: 700; }
+.entry-foot { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--border); background: var(--surface); }
+.entry-foot .ghost { padding: 12px 12px; }
+.entry-foot .primary { padding: 14px 10px; }
+.entry-foot .primary.done { background: var(--ok); }
+.entry-mode-btn { width: 100%; margin-top: 12px; }

@@ -13,6 +13,7 @@ import { type Draw, type Grid, type Strategy, STRATEGY_DESCRIPTIONS, STRATEGY_LA
 import { PERIOD_LABELS, type Stats } from '../domain/stats';
 import { db } from '../db/db';
 import { Card, GridBalls, NumberPicker } from './components';
+import { EntryMode } from './EntryMode';
 import { type Settings, type UpdateSettings, euro } from './settings';
 
 const STRATEGIES = Object.keys(STRATEGY_LABELS) as Strategy[];
@@ -42,6 +43,7 @@ export function GeneratePage({
   const [grids, setGrids] = useState<Grid[]>([]);
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
+  const [entry, setEntry] = useState(false);
   const usedKeys = useRef(new Set<string>());
   const needsData = (settings.strategy === 'hot' || settings.strategy === 'cold' || settings.strategy === 'mixed') && stats.drawCount === 0;
 
@@ -174,6 +176,9 @@ export function GeneratePage({
               );
             })}
           </ul>
+          <button className="primary entry-mode-btn" onClick={() => setEntry(true)}>
+            Mode saisie : recopier sur la FDJ
+          </button>
           <p className={`cost ${overBudget ? 'over' : ''}`}>
             Coût : {grids.length} × {euro(settings.gridPrice)} = <strong>{euro(cost)}</strong>
             {overBudget && <> — dépasse ton budget de {euro(settings.budget!)} par tirage.</>}
@@ -225,6 +230,7 @@ export function GeneratePage({
 
       <p className="banner">Chaque grille a exactement la même chance de gagner. Joue pour le plaisir.</p>
       {toast && <div className="toast" role="status">{toast}</div>}
+      {entry && grids.length > 0 && <EntryMode grids={grids} onClose={() => setEntry(false)} />}
     </div>
   );
 }
